@@ -1,0 +1,62 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rpdq"
+version = "1.0.0"
+description = "RPDQ: Distributed Post-Quantum Resilience Model"
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.10"
+authors = [
+    {name = "Kamardine Elfatahou Soudaisse", email = "kamardine.soudaisse@ucad.edu.sn"},
+]
+classifiers = [
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: OS Independent",
+]
+dependencies = [
+    "cryptography>=41.0.0",
+    "numpy>=1.25.0",
+    "pandas>=2.1.0",
+    "matplotlib>=3.8.0",
+    "seaborn>=0.12.2",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+pqc = [
+    "oqs>=0.11.0",
+]
+bench = [
+    "psutil>=5.9.0",
+]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-cov>=4.1.0",
+    "flake8>=7.0.0",
+    "pydocstyle>=6.3.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/Dayzy07/rpdq-model"
+Repository = "https://github.com/Dayzy07/rpdq-model"
+
+[project.scripts]
+rpdq-benchmark = "rpdq.rpdq_benchmark:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_functions = ["test_*"]
+
+[tool.flake8]
+max-line-length = 127
+exclude = [".git", "__pycache__", "venv", "build", "dist"]

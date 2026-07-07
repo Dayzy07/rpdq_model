@@ -1,0 +1,26 @@
+environment:
+  name: local_dev
+  cpu: 8
+  memory_gb: 16
+  os: linux
+  virtualization: bare_metal
+
+pqc_algorithms:
+  tier1:
+    - Kyber768
+  tier2:
+    - SPHINCS+-SHA256-128f
+  tier3:
+    - Classic-McEliece-348864
+
+shamir:
+  threshold: 2
+  shares: 3
+  prime_bits: 127
+
+benchmark:
+  iterations: 50
+  warmup_runs: 5
+  measure:
+    - keygen_time_ms
+    - encapsulation_time_ms

@@ -1,0 +1,41 @@
+version: "3.9"
+
+services:
+  node1:
+    build: ..
+    container_name: rpdq_node1
+    command: python examples/shamir_demo.py
+    networks:
+      - rpdq_net
+
+  node2:
+    build: ..
+    container_name: rpdq_node2
+    command: python examples/shamir_demo.py
+    networks:
+      - rpdq_net
+
+  node3:
+    build: ..
+    container_name: rpdq_node3
+    command: python examples/shamir_demo.py
+    networks:
+      - rpdq_net
+
+  node4:
+    build: ..
+    container_name: rpdq_node4
+    command: python examples/shamir_demo.py
+    networks:
+      - rpdq_net
+
+  node5:
+    build: ..
+    container_name: rpdq_node5
+    command: python examples/shamir_demo.py
+    networks:
+      - rpdq_net
+
+networks:
+  rpdq_net:
+    driver: bridge

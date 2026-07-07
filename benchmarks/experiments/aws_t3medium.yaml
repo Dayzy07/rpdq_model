@@ -1,0 +1,29 @@
+environment:
+  name: aws_t3medium
+  cpu: 2
+  memory_gb: 4
+  os: ubuntu_22_04
+  virtualization: cloud
+
+pqc_algorithms:
+  tier1:
+    - Kyber768
+    - Dilithium3
+  tier2:
+    - SPHINCS+-SHA256-128f
+  tier3:
+    - Classic-McEliece-348864
+
+shamir:
+  threshold: 3
+  shares: 5
+  prime_bits: 127
+
+benchmark:
+  iterations: 100
+  warmup_runs: 10
+  measure:
+    - keygen_time_ms
+    - encapsulation_time_ms
+    - memory_usage_kb
+    - fallback_trigger_rate
