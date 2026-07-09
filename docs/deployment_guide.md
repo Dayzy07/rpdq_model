@@ -9,7 +9,7 @@
 ## 2. Installation Rapide
 1. Cloner le dépôt
 ```bash
-git clone https://github.com/Dayzy07/rpdq-model.
+git clone https://github.com/Dayzy07/rpdq_model.
 git
 cd rpdq-model
 
